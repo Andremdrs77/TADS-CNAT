@@ -31,7 +31,7 @@ telaInicial:
     addi $10, $10, -1
     bne $10, $0, telaInicial
 
-    # ===== Titulo: EGG CATCHER (amarelo) =====
+    # Titulo: EGG CATCHER
     lui $22, 0x00ff
     ori $22, $22, 0xe040
 
@@ -59,7 +59,7 @@ telaInicial:
     addi $27, $27, 16
     jal letraR
 
-    # ===== Linha 1: PRESSIONE QUALQUER TECLA (branco) =====
+    # Linha 1: PRESSIONE QUALQUER TECLA
     lui $22, 0x00ff
     ori $22, $22, 0xffff
 
@@ -112,7 +112,7 @@ telaInicial:
     addi $27, $27, 16
     jal letraA
 
-    # ===== Linha 2: PARA INICIAR =====
+    # Linha 2: PARA INICIAR
     lui $27, 0x1001
     addi $27, $27, 15520       # x = 40, y = 44
 
@@ -370,7 +370,7 @@ desenharGalinhas:
     jal desenharGalinha
     j player
 
-    # ===== Fase 2: tres galinhas moveis =====
+    # Fase 2: tres galinhas moveis
 galinhasFase2:
     # Colunas iniciais e direcoes
     lui $13, 0x1002
