@@ -2,7 +2,8 @@ import streamlit as st
 
 from servico.service import Service
 from interface.formatacao import _formatar_dinheiro
-from interface.componentes import exibir_imagem_produto
+from interface.componentes import (exibir_imagem_produto,
+                                   exibir_resumo_avaliacoes, exibir_avaliacoes)
 
 
 class LojaUI:
@@ -21,6 +22,8 @@ class LojaUI:
                     exibir_imagem_produto(p, 150)
                 c1.subheader(p.get_descricao())
                 c1.caption(categorias.get(p.get_id_categoria(), ""))
+                with c1:
+                    exibir_resumo_avaliacoes(p.get_id())
                 c2.write(_formatar_dinheiro(p.get_preco()))
                 c2.caption(f"Estoque: {p.get_estoque()}")
                 with c3:
@@ -37,3 +40,4 @@ class LojaUI:
                             st.success("Produto adicionado ao carrinho.")
                         except ValueError as erro:
                             st.error(str(erro))
+                exibir_avaliacoes(p.get_id())

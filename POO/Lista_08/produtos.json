@@ -1,0 +1,18 @@
+[
+    {
+        "id": 1,
+        "descricao": "Produto base",
+        "preco": 100.0,
+        "estoque": 96,
+        "id_categoria": 1,
+        "imagem": "produto_1.png"
+    },
+    {
+        "id": 2,
+        "descricao": "Produto 2",
+        "preco": 2.0,
+        "estoque": 0,
+        "id_categoria": 2,
+        "imagem": "produto_2.jpg"
+    }
+]

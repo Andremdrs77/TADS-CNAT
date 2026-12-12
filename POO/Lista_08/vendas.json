@@ -1,0 +1,83 @@
+[
+    {
+        "id": 1,
+        "data": "2026-12-11T23:22:00",
+        "carrinho": false,
+        "total": 100.0,
+        "id_cliente": 2,
+        "situacao": "Pedido entregue",
+        "id_entregador": 1
+    },
+    {
+        "id": 2,
+        "data": "2026-12-11T23:33:58",
+        "carrinho": false,
+        "total": 100.0,
+        "id_cliente": 3,
+        "situacao": "Pedido entregue",
+        "id_entregador": 1
+    },
+    {
+        "id": 3,
+        "data": "2026-12-11T23:49:02",
+        "carrinho": false,
+        "total": 4.0,
+        "id_cliente": 2,
+        "situacao": "Pedido entregue",
+        "id_entregador": 1
+    },
+    {
+        "id": 4,
+        "data": "2026-12-11T23:52:37",
+        "carrinho": false,
+        "total": 100.0,
+        "id_cliente": 2,
+        "situacao": "Pedido entregue",
+        "id_entregador": 1
+    },
+    {
+        "id": 5,
+        "data": "2026-12-11T23:50:56",
+        "carrinho": false,
+        "total": 2.0,
+        "id_cliente": 3,
+        "situacao": "Pedido entregue",
+        "id_entregador": 1
+    },
+    {
+        "id": 6,
+        "data": "2026-12-11T23:52:15",
+        "carrinho": false,
+        "total": 2.0,
+        "id_cliente": 3,
+        "situacao": "Pedido entregue",
+        "id_entregador": 1
+    },
+    {
+        "id": 7,
+        "data": "2026-12-11T23:52:23",
+        "carrinho": false,
+        "total": 100.0,
+        "id_cliente": 3,
+        "situacao": "Pedido entregue",
+        "id_entregador": 1
+    },
+    {
+        "id": 8,
+        "data": "2026-12-11T23:52:24",
+        "carrinho": true,
+        "total": 0.0,
+        "id_cliente": 3,
+        "situacao": "",
+        "id_entregador": 0
+    },
+    {
+        "id": 9,
+        "data": "2026-12-11T23:52:37",
+        "carrinho": true,
+        "total": 0.0,
+        "id_cliente": 2,
+        "situacao": "",
+        "id_entregador": 0
+    }
+]

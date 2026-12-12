@@ -1,0 +1,51 @@
+[
+    {
+        "id": 1,
+        "qtd": 1,
+        "preco": 100.0,
+        "id_venda": 1,
+        "id_produto": 1
+    },
+    {
+        "id": 2,
+        "qtd": 1,
+        "preco": 100.0,
+        "id_venda": 2,
+        "id_produto": 1
+    },
+    {
+        "id": 3,
+        "qtd": 2,
+        "preco": 2.0,
+        "id_venda": 3,
+        "id_produto": 2
+    },
+    {
+        "id": 4,
+        "qtd": 1,
+        "preco": 2.0,
+        "id_venda": 5,
+        "id_produto": 2
+    },
+    {
+        "id": 5,
+        "qtd": 1,
+        "preco": 2.0,
+        "id_venda": 6,
+        "id_produto": 2
+    },
+    {
+        "id": 6,
+        "qtd": 1,
+        "preco": 100.0,
+        "id_venda": 7,
+        "id_produto": 1
+    },
+    {
+        "id": 7,
+        "qtd": 1,
+        "preco": 100.0,
+        "id_venda": 4,
+        "id_produto": 1
+    }
+]

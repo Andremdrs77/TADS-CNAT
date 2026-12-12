@@ -4,5 +4,17 @@
         "nome": "Administrador",
         "email": "admin",
         "fone": ""
+    },
+    {
+        "id": 2,
+        "nome": "Cliente base",
+        "email": "cliente@b.com",
+        "fone": "22222222"
+    },
+    {
+        "id": 3,
+        "nome": "Cliente 2",
+        "email": "cliente@2.com",
+        "fone": "44444444"
     }
 ]

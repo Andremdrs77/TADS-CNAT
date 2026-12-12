@@ -6,6 +6,7 @@ from modelo.categoria import Categoria
 from modelo.produto import Produto
 from modelo.venda import Venda
 from modelo.venda_item import VendaItem
+from modelo.avaliacao import Avaliacao
 
 from persistencia.cliente_dao import ClienteDAO
 from persistencia.entregador_dao import EntregadorDAO
@@ -13,6 +14,7 @@ from persistencia.categoria_dao import CategoriaDAO
 from persistencia.produto_dao import ProdutoDAO
 from persistencia.venda_dao import VendaDAO
 from persistencia.venda_item_dao import VendaItemDAO
+from persistencia.avaliacao_dao import AvaliacaoDAO
 from persistencia.imagem_arquivo import ImagemArquivo
 
 
@@ -414,3 +416,65 @@ class Service:
         venda.set_situacao(Venda.ENTREGUE)
         VendaDAO.Atualizar(venda)
         return venda
+
+    # ------------------------------------------------------------------
+    # Avaliações de produtos
+    # ------------------------------------------------------------------
+    @staticmethod
+    def cliente_pode_avaliar(id_cliente, id_produto):
+        """O cliente só avalia produtos de pedidos que já foram entregues."""
+        for venda in Service.compras_cliente(id_cliente):
+            if venda.get_situacao() != Venda.ENTREGUE:
+                continue
+            if any(i.get_id_produto() == id_produto
+                   for i in Service.itens_venda(venda.get_id())):
+                return True
+        return False
+
+    @staticmethod
+    def avaliacao_do_cliente(id_cliente, id_produto):
+        return next((a for a in AvaliacaoDAO.Listar()
+                     if a.get_id_cliente() == id_cliente
+                     and a.get_id_produto() == id_produto), None)
+
+    @staticmethod
+    def avaliacao_salvar(id_cliente, id_produto, nota, comentario=""):
+        """Cria a avaliação do cliente para o produto ou atualiza a existente."""
+        if ProdutoDAO.Listar_Id(id_produto) is None:
+            raise ValueError("Produto não encontrado.")
+        if not Service.cliente_pode_avaliar(id_cliente, id_produto):
+            raise ValueError("Você só pode avaliar produtos de pedidos já entregues.")
+        agora = datetime.now().isoformat(timespec="seconds")
+        existente = Service.avaliacao_do_cliente(id_cliente, id_produto)
+        if existente is not None:
+            nova = Avaliacao(existente.get_id(), id_cliente, id_produto,
+                             nota, comentario, agora)
+            AvaliacaoDAO.Atualizar(nova)
+            return nova
+        nova = Avaliacao(Service._proximo_id(AvaliacaoDAO), id_cliente,
+                         id_produto, nota, comentario, agora)
+        AvaliacaoDAO.Inserir(nova)
+        return nova
+
+    @staticmethod
+    def avaliacao_remover(id_cliente, id_produto):
+        existente = Service.avaliacao_do_cliente(id_cliente, id_produto)
+        if existente is None:
+            return False
+        return AvaliacaoDAO.Excluir(existente.get_id())
+
+    @staticmethod
+    def avaliacoes_produto(id_produto):
+        """Avaliações do produto, das mais recentes para as mais antigas."""
+        lista = [a for a in AvaliacaoDAO.Listar()
+                 if a.get_id_produto() == id_produto]
+        return sorted(lista, key=lambda a: (a.get_data(), a.get_id()), reverse=True)
+
+    @staticmethod
+    def produto_media_avaliacoes(id_produto):
+        """Retorna (média, quantidade). A média é None se não houver avaliações."""
+        notas = [a.get_nota() for a in AvaliacaoDAO.Listar()
+                 if a.get_id_produto() == id_produto]
+        if not notas:
+            return None, 0
+        return round(sum(notas) / len(notas), 1), len(notas)

@@ -16,7 +16,6 @@ class ImagemArquivo:
         if not conteudo:
             raise ValueError("O arquivo de imagem está vazio.")
         cls.pasta.mkdir(exist_ok=True)
-        # Remove imagem anterior do produto caso a extensão mude.
         for ext in cls.extensoes:
             antiga = cls.pasta / f"produto_{id_produto}{ext}"
             if ext != extensao and antiga.exists():

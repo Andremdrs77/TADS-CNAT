@@ -20,7 +20,6 @@ def _dados_pedido(venda):
 class EntregasUI:
     @staticmethod
     def Main():
-        """Visualizar minhas entregas."""
         st.title("Minhas entregas")
         entregas = Service.entregas_entregador(st.session_state.usuario_id)
         if not entregas:

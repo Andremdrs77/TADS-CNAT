@@ -5,12 +5,14 @@ from persistencia.categoria_dao import CategoriaDAO
 from persistencia.produto_dao import ProdutoDAO
 from persistencia.venda_dao import VendaDAO
 from persistencia.venda_item_dao import VendaItemDAO
+from persistencia.avaliacao_dao import AvaliacaoDAO
 from servico.service import Service
 from interface.index_ui import IndexUI
 
 
 # Carrega os dados persistidos nos arquivos JSON.
-for dao in (ClienteDAO, EntregadorDAO, CategoriaDAO, ProdutoDAO, VendaDAO, VendaItemDAO):
+for dao in (ClienteDAO, EntregadorDAO, CategoriaDAO, ProdutoDAO, VendaDAO, VendaItemDAO,
+            AvaliacaoDAO):
     dao.Abrir()
 
 # Cria a conta administrativa na primeira execução.
